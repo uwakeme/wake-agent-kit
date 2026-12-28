@@ -10,7 +10,7 @@ import {
 
 const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
 const skillMd = (name) =>
-  readFileSync(new URL(`../${name}/SKILL.md`, import.meta.url), 'utf8');
+  readFileSync(new URL(`../skills/${name}/SKILL.md`, import.meta.url), 'utf8');
 
 test('parseFrontmatter: UTF-8 BOM 与数字缩进块标量可解析', () => {
   const md = '\ufeff---\nname: alpha\ndescription: |2-\n  触发："测试词"。\n---\n# alpha\n';

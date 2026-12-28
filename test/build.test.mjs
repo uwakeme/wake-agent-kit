@@ -64,12 +64,13 @@ test('parseGitHubUrl: 保留仓库名中的点并剥离 .git', () => {
   });
 });
 
-test('validateSkillEntry: 拒绝路径穿越、目录外 source 与重复名称', () => {
-  assert.ok(validateSkillEntry({ name: '../outside', source: '../outside' }));
-  assert.ok(validateSkillEntry({ name: 'alpha', source: './beta' }));
+test('validateSkillEntry: 拒绝路径穿越、非 skills/ 下的 source 与重复名称', () => {
+  assert.ok(validateSkillEntry({ name: '../outside', source: './skills/../outside' }));
+  assert.ok(validateSkillEntry({ name: 'alpha', source: './alpha' }));
+  assert.ok(validateSkillEntry({ name: 'alpha', source: './skills/beta' }));
   const seen = new Set();
-  assert.equal(validateSkillEntry({ name: 'alpha', source: './alpha' }, seen), '');
-  assert.ok(validateSkillEntry({ name: 'alpha', source: './alpha' }, seen));
+  assert.equal(validateSkillEntry({ name: 'alpha', source: './skills/alpha' }, seen), '');
+  assert.ok(validateSkillEntry({ name: 'alpha', source: './skills/alpha' }, seen));
 });
 
 test('每个已登记 skill 都产出记录且字段齐全', () => {
@@ -517,7 +518,7 @@ test('injectReadme: marketplace 有而 README 没有的 skill 会自动补骨架
     { name: 'new-one', version: '0.1.0', triggers: ['新触发甲', '新触发乙'] },
   ];
   const out = injectReadme(readme, records);
-  assert.ok(out.includes('### [new-one](./new-one) `v0.1.0`'), '新 skill 应有标题行与版本号');
+  assert.ok(out.includes('### [new-one](./skills/new-one) `v0.1.0`'), '新 skill 应有标题行与版本号');
   assert.ok(out.includes('触发词：`新触发甲`、`新触发乙`。'), '新 skill 应有触发词行');
   assert.ok(out.includes('旧的手写描述。'), '原有手写描述必须原样保留');
   assert.ok(out.includes('装法说明。'), '后续章节不能被动到');
@@ -546,7 +547,7 @@ test('injectReadme: 触发词为空的新 skill 给出待补占位而不是空�
     { name: 'c', version: '0.1.0', triggers: [] },
   ];
   const out = injectReadme(readme, records);
-  assert.ok(out.includes('### [c](./c) `v0.1.0`'));
+  assert.ok(out.includes('### [c](./skills/c) `v0.1.0`'));
   assert.ok(out.includes('待补'), '无触发词时应标注待补');
 });
 
@@ -560,16 +561,16 @@ test('--check 端到端：主页注入锚点缺失时退出码为 1', () => {
   const root = mkdtempSync(join(tmpdir(), 'build-broken-anchor-'));
   mkdirSync(join(root, 'docs'));
   mkdirSync(join(root, '.claude-plugin'));
-  mkdirSync(join(root, 'alpha'));
+  mkdirSync(join(root, 'skills', 'alpha'), { recursive: true });
   cpSync(join(repoRoot, 'scripts'), join(root, 'scripts'), { recursive: true });
   writeFileSync(join(root, '.claude-plugin', 'marketplace.json'), JSON.stringify({
     version: '1.0.0',
     plugins: [{
-      name: 'alpha', source: './alpha', version: '1.0.0', category: 'design',
+      name: 'alpha', source: './skills/alpha', version: '1.0.0', category: 'design',
       description: 'Alpha', description_i18n: { 'zh-CN': 'Alpha' }, keywords: [],
     }],
   }));
-  writeFileSync(join(root, 'alpha', 'SKILL.md'), '---\nname: alpha\ndescription: |\n  触发："测试"。\n---\n# alpha\n');
+  writeFileSync(join(root, 'skills', 'alpha', 'SKILL.md'), '---\nname: alpha\ndescription: |\n  触发："测试"。\n---\n# alpha\n');
   writeFileSync(join(root, 'README.md'), '## 当前 skill\n');
   writeFileSync(join(root, 'docs', 'index.html'), '<html><body>缺少注入锚点</body></html>\n');
   const script = join(root, 'scripts', 'build-site-data.mjs');
@@ -595,7 +596,7 @@ test('injectReadme: 段落标题格式不对（#### 或裸名字）时告警，�
   assert.equal(warnings.length, 1, '应有一条标题格式告警');
   assert.match(warnings[0], /alpha/);
   assert.match(warnings[0], /### \[alpha\]/);
-  assert.ok(out.includes('### [alpha](./alpha) `v1.0.0`'), '仍按原行为补骨架');
+  assert.ok(out.includes('### [alpha](./skills/alpha) `v1.0.0`'), '仍按原行为补骨架');
 });
 
 test('injectReadme: 一切正常时不产生告警', () => {

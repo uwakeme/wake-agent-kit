@@ -18,15 +18,15 @@ Wake-Agent-Kit 仓库的 agent 操作约定。本文件是该仓库的**项目�
 ### 1. 建目录与主体
 
 ```
-<skill-name>/
+skills/<skill-name>/
 ├── SKILL.md           # 必备
 ├── references/        # 可选
 └── .claude-plugin/
     └── plugin.json    # ZCode 插件清单
 ```
 
-起骨架：`mavis skill create <name> -a <agent> --file ./SKILL.md`，或手写。
-校验：`node <skill-creator>/scripts/lint-skill.js <skill-name>/`
+起骨架：`mavis skill create <name> -a <agent> --file ./skills/<name>/SKILL.md`，或手写。
+校验：`node <skill-creator>/scripts/lint-skill.js skills/<skill-name>/`
 
 SKILL.md 的 frontmatter 要写 `name` / `description`（触发词段与反触发段按下方格式约定写），可选 `risk` / `source`。
 
@@ -37,7 +37,7 @@ SKILL.md 的 frontmatter 要写 `name` / `description`（触发词段与反触�
 ```json
 {
   "name": "<skill-name>",
-  "source": "./<skill-name>",
+  "source": "./skills/<skill-name>",
   "description": "English one-liner.",
   "description_i18n": { "zh-CN": "中文一句话说明。" },
   "version": "0.1.0",
@@ -68,7 +68,7 @@ npm test         # 单元测试全绿
 ### 4. 提交（hook 会自动同步生成物）
 
 ```powershell
-git add .claude-plugin/marketplace.json <skill-name>/
+git add .claude-plugin/marketplace.json skills/<skill-name>/
 git commit -m "feat: 新增 <skill-name> 技能：<一句话>"
 ```
 
@@ -114,11 +114,12 @@ Windows 环境注意：`node --test test/` 在本机 Node 上不可用，一律�
 ## 仓库结构约定
 
 ```
-<skill-name>/
-├── SKILL.md           # 必备，frontmatter 含 name / description
-├── references/        # 可选，详细参考
-└── .claude-plugin/
-    └── plugin.json    # ZCode 插件清单
+skills/
+└── <skill-name>/
+    ├── SKILL.md           # 必备，frontmatter 含 name / description
+    ├── references/        # 可选，详细参考
+    └── .claude-plugin/
+        └── plugin.json    # ZCode 插件清单
 plugins/
 ├── ssh-console/       # MiniMax 插件：Mini App + MCP
 └── workspace-pet/     # DSH 桌面宠物插件
@@ -132,7 +133,7 @@ docs/skills.json                  # build 产物，勿手改
 
 - **`.claude-plugin/marketplace.json` 是 skill 列表的唯一权威**：name、version、category、keywords、中英描述都只从它读。新增 skill 只需在这里登记 + 建目录，**不要手工编辑 `docs/index.html` 的列表区或 README 的 skill 段落**。
 - `docs/skills.json` 是 **build 产物，永远不要手改**——改了下次 `npm run build` 就被覆盖，`npm run check` 会报漂移。要改数据就去改 marketplace.json。
-- 各 `<skill>/SKILL.md` 的 frontmatter 是 skill 自身行为的权威：`description` 里的「触发：」段是触发词来源，「不要在以下情况使用：」段是反触发来源。
+- 各 `skills/<skill>/SKILL.md` 的 frontmatter 是 skill 自身行为的权威：`description` 里的「触发：」段是触发词来源，「不要在以下情况使用：」段是反触发来源。
 - 描述里**不要出现 `$`**：`scripts/build-site-data.mjs` 的注入逻辑已改成函数式替换（不受 `$` 影响），但锚点区保持无 `$` 更安全。
 
 ## 写触发词时的格式约定
@@ -152,9 +153,9 @@ docs/skills.json                  # build 产物，勿手改
 
 | 告警 | 原因与处理 |
 | --- | --- |
-| `孤儿 skill：<name>/ 有 SKILL.md 但未登记到 marketplace.json` | 建了目录忘了登记，主页不会显示它 → 去 marketplace.json 补一项 |
+| `孤儿 skill：skills/<name>/ 有 SKILL.md 但未登记到 marketplace.json` | 建了目录忘了登记，主页不会显示它 → 去 marketplace.json 补一项 |
 | `README「## 当前 skill」里的 "<name>" 未登记到 marketplace.json（孤儿段落）` | README 还留着已移除 skill 的段落（lint 会因此失败）→ 手工删掉该段或恢复登记 |
-| `marketplace 登记了 "<name>"，但目录 <name>/ 不存在` | marketplace 里有登记但目录没建或名字拼错 → 对齐两边 |
+| `marketplace 登记了 "<name>"，但目录 skills/<name>/ 不存在` | marketplace 里有登记但目录没建或名字拼错 → 对齐两边 |
 | `"<name>" 缺字段 version/category/description_i18n` | marketplace 条目不完整 → 补齐字段，否则主页显示空值 |
 | `"<name>" 没有 SKILL.md` | 目录建了但主体文件没写 → 建 SKILL.md |
 | `index.html 缺少 auto:meta 锚点，meta 数字未更新` | `docs/index.html` 的锚点注释被删了 → 恢复 `<!-- auto:meta:count:begin/end -->` |

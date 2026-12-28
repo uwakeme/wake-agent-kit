@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 function read(rel) {
-  return readFileSync(new URL('../' + rel, import.meta.url), 'utf8');
+  return readFileSync(new URL('../skills/' + rel, import.meta.url), 'utf8');
 }
 
 const bannerFiles = [

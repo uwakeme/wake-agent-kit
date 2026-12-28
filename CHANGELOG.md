@@ -11,6 +11,7 @@
 ### Changed
 
 - 仓库更名为 `Wake-Agent-Kit`（`uwakeme/wake-skills` → `uwakeme/wake-agent-kit`）：同步更新 README、banner、主页（含 OG 分享图）、marketplace 名称、package 名，以及脚本、测试与 CHANGELOG 里的仓库地址；主页搬新址 `https://www.uwakeme.top/wake-agent-kit/`
+- 目录按资产类型分层：6 个 skill 从仓库根目录移入 `skills/`，插件归在 `plugins/`；marketplace 的 `source`、构建与 lint 脚本、主页/README 的安装链接与目录约定、测试 fixture 同步改为 `skills/<name>`
 
 ## [0.4.0] - 2026-12-24
 

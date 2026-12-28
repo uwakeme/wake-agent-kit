@@ -34,7 +34,7 @@ export function validateSkillEntry(entry, seen = new Set()) {
     return 'name 必须是小写字母、数字与连字符，且不能以连字符开头';
   }
   if (seen.has(entry.name)) return `name="${entry.name}" 重复登记`;
-  if (entry.source !== `./${entry.name}`) return `source 必须为 "./${entry.name}"，不能指向目录外`;
+  if (entry.source !== `./skills/${entry.name}`) return `source 必须为 "./skills/${entry.name}"，必须在 skills/ 下`;
   seen.add(entry.name);
   return '';
 }
@@ -67,9 +67,9 @@ export function buildSkillRecords(repoRoot) {
     const invalid = validateSkillEntry(entry, seen);
     if (invalid) throw new Error(`marketplace 条目无效：${invalid}`);
     const name = entry.name;
-    const dir = join(repoRoot, name);
+    const dir = join(repoRoot, 'skills', name);
     if (!existsSync(dir)) {
-      warnings.push(`marketplace 登记了 "${name}"，但目录 ${name}/ 不存在，已跳过`);
+      warnings.push(`marketplace 登记了 "${name}"，但目录 skills/${name}/ 不存在，已跳过`);
       continue;
     }
     for (const field of ['version', 'category', 'description_i18n']) {
@@ -103,16 +103,18 @@ export function buildSkillRecords(repoRoot) {
       triggerSource,
       antiTriggers,
       references: listReferences(dir),
-      url: `${base}/tree/${branch}/${name}`,
-      installCmd: `mavis skill install ${base}/tree/${branch}/${name}`,
+      url: `${base}/tree/${branch}/skills/${name}`,
+      installCmd: `mavis skill install ${base}/tree/${branch}/skills/${name}`,
     });
   }
 
   // 孤儿检测：目录里有 SKILL.md 但 marketplace 未登记 —— 静默漏更新的头号来源
-  for (const d of readdirSync(repoRoot, { withFileTypes: true })) {
+  const skillsRoot = join(repoRoot, 'skills');
+  const skillDirs = existsSync(skillsRoot) ? readdirSync(skillsRoot, { withFileTypes: true }) : [];
+  for (const d of skillDirs) {
     if (!d.isDirectory() || d.name.startsWith('.')) continue;
-    if (existsSync(join(repoRoot, d.name, 'SKILL.md')) && !records.some((r) => r.name === d.name)) {
-      warnings.push(`孤儿 skill：${d.name}/ 有 SKILL.md 但未登记到 marketplace.json，主页不会显示它`);
+    if (existsSync(join(skillsRoot, d.name, 'SKILL.md')) && !records.some((r) => r.name === d.name)) {
+      warnings.push(`孤儿 skill：skills/${d.name}/ 有 SKILL.md 但未登记到 marketplace.json，主页不会显示它`);
     }
   }
   return { records, warnings, repo: { user, repo, branch }, version };
@@ -275,7 +277,7 @@ export function injectReadme(readme, records, warnings = []) {
       const loose = new RegExp('^#{1,6}\\s*\\[?' + escapeRegExp(r.name) + '\\]?(?![\\w-])');
       const hit = lines.find((line, i) => !fenced[i] && loose.test(line));
       if (hit) {
-        warnings.push('README 里 "' + r.name + '" 的段落标题是「' + hit.trim() + '」，不是 `### [' + r.name + '](./' + r.name + ')` 格式，已另补一段骨架，请手工合并以免重复');
+        warnings.push('README 里 "' + r.name + '" 的段落标题是「' + hit.trim() + '」，不是 `### [' + r.name + '](./skills/' + r.name + ')` 格式，已另补一段骨架，请手工合并以免重复');
       }
     }
     if (start === -1) {
@@ -286,7 +288,7 @@ export function injectReadme(readme, records, warnings = []) {
       while (insertAt > start + 1 && lines[insertAt - 1].trim() === '') insertAt -= 1;
       const additions = [];
       for (const r of missing) {
-        additions.push('', `### [${r.name}](./${r.name}) \`v${r.version}\``, '');
+        additions.push('', `### [${r.name}](./skills/${r.name}) \`v${r.version}\``, '');
         additions.push(r.triggers.length
           ? `触发词：${r.triggers.map((t) => `\`${t}\``).join('、')}。`
           : '> 待补：描述段落（人工内容）。');

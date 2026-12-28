@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T12:13:57.511Z",
+  "generatedAt": "2026-12-28T12:50:50.019Z",
   "repo": {
     "user": "uwakeme",
     "repo": "wake-agent-kit",
@@ -38,8 +38,8 @@
         "需要事实核查某条新闻的真假"
       ],
       "references": [],
-      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/article-valuator",
-      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/article-valuator"
+      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/skills/article-valuator",
+      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/skills/article-valuator"
     },
     {
       "name": "readme-craft",
@@ -81,8 +81,8 @@
         "section-details.md",
         "templates.md"
       ],
-      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/readme-craft",
-      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/readme-craft"
+      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/skills/readme-craft",
+      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/skills/readme-craft"
     },
     {
       "name": "readme-banner",
@@ -118,8 +118,8 @@
         "prompt-image.md",
         "prompt-svg.md"
       ],
-      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/readme-banner",
-      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/readme-banner"
+      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/skills/readme-banner",
+      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/skills/readme-banner"
     },
     {
       "name": "changelog-craft",
@@ -150,8 +150,8 @@
       "references": [
         "format.md"
       ],
-      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/changelog-craft",
-      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/changelog-craft"
+      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/skills/changelog-craft",
+      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/skills/changelog-craft"
     },
     {
       "name": "review-brief",
@@ -187,8 +187,8 @@
         "brief-template.md",
         "scope-and-patch.md"
       ],
-      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/review-brief",
-      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/review-brief"
+      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/skills/review-brief",
+      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/skills/review-brief"
     },
     {
       "name": "homepage-craft",
@@ -228,8 +228,8 @@
         "design-baseline.md",
         "page-anatomy.md"
       ],
-      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/homepage-craft",
-      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/homepage-craft"
+      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/skills/homepage-craft",
+      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/skills/homepage-craft"
     }
   ]
 }

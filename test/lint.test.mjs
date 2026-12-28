@@ -10,19 +10,19 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 function fixtureRepo() {
   const root = mkdtempSync(join(tmpdir(), 'wake-agent-kit-lint-'));
-  for (const dir of ['docs', '.claude-plugin', 'alpha']) mkdirSync(join(root, dir));
-  mkdirSync(join(root, 'alpha', '.claude-plugin'), { recursive: true });
+  for (const dir of ['docs', '.claude-plugin', 'skills/alpha']) mkdirSync(join(root, dir), { recursive: true });
+  mkdirSync(join(root, 'skills', 'alpha', '.claude-plugin'), { recursive: true });
   cpSync(join(repoRoot, 'scripts'), join(root, 'scripts'), { recursive: true });
   writeFileSync(join(root, '.claude-plugin', 'marketplace.json'), JSON.stringify({
     version: '1.0.0',
     plugins: [{
-      name: 'alpha', source: './alpha', version: '1.0.0', category: 'design',
+      name: 'alpha', source: './skills/alpha', version: '1.0.0', category: 'design',
       description: 'Alpha', description_i18n: { 'zh-CN': 'Alpha' }, keywords: [],
     }],
   }));
-  writeFileSync(join(root, 'alpha', 'SKILL.md'),
+  writeFileSync(join(root, 'skills', 'alpha', 'SKILL.md'),
     '---\nname: alpha\ndescription: |\n  触发："测试"。\n---\n# alpha\n');
-  writeFileSync(join(root, 'README.md'), '## 当前 skill\n\n### [alpha](./alpha) `v1.0.0`\n\n描述。\n');
+  writeFileSync(join(root, 'README.md'), '## 当前 skill\n\n### [alpha](./skills/alpha) `v1.0.0`\n\n描述。\n');
   return root;
 }
 
@@ -33,7 +33,7 @@ function runLint(root) {
 test('lint: plugin.json 写坏时报可读错误，不漏堆栈', (t) => {
   const root = fixtureRepo();
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  writeFileSync(join(root, 'alpha', '.claude-plugin', 'plugin.json'), '{ 这不是 JSON');
+  writeFileSync(join(root, 'skills', 'alpha', '.claude-plugin', 'plugin.json'), '{ 这不是 JSON');
   const r = runLint(root);
   assert.equal(r.status, 1);
   assert.match(r.stderr, /plugin\.json 解析失败/);

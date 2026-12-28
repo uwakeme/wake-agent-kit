@@ -26,7 +26,7 @@ function git(cwd, args) {
 function makeCleanRepo(t) {
   const root = mkdtempSync(join(tmpdir(), 'wake-agent-kit-hook-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  for (const dir of ['docs', '.claude-plugin', 'alpha/.claude-plugin']) {
+  for (const dir of ['docs', '.claude-plugin', 'skills/alpha/.claude-plugin']) {
     mkdirSync(join(root, dir), { recursive: true });
   }
   cpSync(join(repoRoot, 'scripts'), join(root, 'scripts'), { recursive: true });
@@ -36,17 +36,17 @@ function makeCleanRepo(t) {
   writeFileSync(join(root, '.claude-plugin', 'marketplace.json'), JSON.stringify({
     version: '1.0.0',
     plugins: [{
-      name: 'alpha', source: './alpha', version: '1.0.0', category: 'design',
+      name: 'alpha', source: './skills/alpha', version: '1.0.0', category: 'design',
       description: 'Alpha', description_i18n: { 'zh-CN': 'Alpha' }, keywords: [],
     }],
   }, null, 2));
-  writeFileSync(join(root, 'alpha', '.claude-plugin', 'plugin.json'), JSON.stringify({
+  writeFileSync(join(root, 'skills', 'alpha', '.claude-plugin', 'plugin.json'), JSON.stringify({
     name: 'alpha', version: '1.0.0', description: 'Alpha',
   }, null, 2));
-  writeFileSync(join(root, 'alpha', 'SKILL.md'),
+  writeFileSync(join(root, 'skills', 'alpha', 'SKILL.md'),
     '---\nname: alpha\ndescription: |\n  触发："测试"。\n---\n# alpha\n');
   writeFileSync(join(root, 'README.md'),
-    '## 当前 skill\n\n### [alpha](./alpha) `v1.0.0`\n\n暂存手写描述。\n\n## 安装\n');
+    '## 当前 skill\n\n### [alpha](./skills/alpha) `v1.0.0`\n\n暂存手写描述。\n\n## 安装\n');
   writeFileSync(join(root, 'docs', 'skills.json'), '{}\n');
   writeFileSync(join(root, 'docs', 'index.html'), [
     '<html><body>',
@@ -87,18 +87,18 @@ test('pre-commit 从暂存快照构建，不把未暂存手写内容带进提交
   const root = makeCleanRepo(t);
   writeFileSync(join(root, 'README.md'),
     readFileSync(join(root, 'README.md'), 'utf8') + '\nUNSTAGED-SECRET\n');
-  writeFileSync(join(root, 'alpha', 'SKILL.md'),
-    readFileSync(join(root, 'alpha', 'SKILL.md'), 'utf8').replace('触发："测试"', '触发："暂存触发"'));
+  writeFileSync(join(root, 'skills', 'alpha', 'SKILL.md'),
+    readFileSync(join(root, 'skills', 'alpha', 'SKILL.md'), 'utf8').replace('触发："测试"', '触发："暂存触发"'));
 
-  git(root, ['add', 'alpha/SKILL.md']);
-  writeFileSync(join(root, 'alpha', 'SKILL.md'),
-    readFileSync(join(root, 'alpha', 'SKILL.md'), 'utf8').replace('暂存触发', '未暂存触发'));
+  git(root, ['add', 'skills/alpha/SKILL.md']);
+  writeFileSync(join(root, 'skills', 'alpha', 'SKILL.md'),
+    readFileSync(join(root, 'skills', 'alpha', 'SKILL.md'), 'utf8').replace('暂存触发', '未暂存触发'));
 
   const r = commitWithHook(root, 'test: staged snapshot');
   assert.equal(r.status, 0, r.stderr + r.stdout);
 
   const committedReadme = git(root, ['show', 'HEAD:README.md']);
-  const committedSkill = git(root, ['show', 'HEAD:alpha/SKILL.md']);
+  const committedSkill = git(root, ['show', 'HEAD:skills/alpha/SKILL.md']);
   assert.ok(committedReadme.includes('暂存手写描述'));
   assert.ok(committedReadme.includes('触发词：`暂存触发`。'), '生成物应来自暂存区 SKILL.md');
   assert.ok(!committedReadme.includes('UNSTAGED-SECRET'), '未暂存 README 内容不得进入提交');
@@ -113,14 +113,14 @@ test('pre-commit 从暂存快照构建，不把未暂存手写内容带进提交
 
 test('pre-commit 只暂存 references/*.md 也触发重建，提交后 check 无漂移', (t) => {
   const root = makeCleanRepo(t);
-  mkdirSync(join(root, 'alpha', 'references'));
-  writeFileSync(join(root, 'alpha', 'references', 'guide.md'), '# Guide\n');
-  git(root, ['add', 'alpha/references/guide.md']);
+  mkdirSync(join(root, 'skills', 'alpha', 'references'));
+  writeFileSync(join(root, 'skills', 'alpha', 'references', 'guide.md'), '# Guide\n');
+  git(root, ['add', 'skills/alpha/references/guide.md']);
 
   const r = commitWithHook(root, 'docs(alpha): add reference');
   assert.equal(r.status, 0, r.stderr + r.stdout);
   const files = git(root, ['show', '--name-only', '--format=', 'HEAD']);
-  assert.ok(files.includes('alpha/references/guide.md'));
+  assert.ok(files.includes('skills/alpha/references/guide.md'));
   assert.ok(files.includes('docs/skills.json'), 'references 变化必须同步 skills.json');
   assert.ok(files.includes('docs/index.html'), 'references 变化必须同步主页内联数据');
   assert.ok(git(root, ['show', 'HEAD:docs/skills.json']).includes('guide.md'));

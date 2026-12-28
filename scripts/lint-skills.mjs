@@ -29,7 +29,7 @@ const problems = [...warnings];
 // 重复名 / 非法 name / source 越界由 buildSkillRecords 统一抛错（上面已捕获并退出），
 // 这里只补 build 不查的几项：frontmatter 与 plugin.json 是否跟 marketplace 对齐。
 for (const entry of marketplace.plugins ?? []) {
-  const dir = join(REPO, entry.name);
+  const dir = join(REPO, 'skills', entry.name);
   if (!existsSync(dir)) continue; // 目录缺失已由 buildSkillRecords 告警
 
   const mdPath = join(dir, 'SKILL.md');
