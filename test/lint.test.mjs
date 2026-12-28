@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 function fixtureRepo() {
-  const root = mkdtempSync(join(tmpdir(), 'wake-skills-lint-'));
+  const root = mkdtempSync(join(tmpdir(), 'wake-agent-kit-lint-'));
   for (const dir of ['docs', '.claude-plugin', 'alpha']) mkdirSync(join(root, dir));
   mkdirSync(join(root, 'alpha', '.claude-plugin'), { recursive: true });
   cpSync(join(repoRoot, 'scripts'), join(root, 'scripts'), { recursive: true });

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "ssh-console": {
+      "type": "streamable-http",
+      "url": "http://127.0.0.1:9/mcp/ssh-console",
+      "headers": {},
+      "description": "Operate the user's remote servers over SSH, with live output monitoring and a human approval gate for destructive commands.",
+      "timeout": 300000
+    }
+  }
+}

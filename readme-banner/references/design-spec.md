@@ -144,8 +144,8 @@ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img">
-  <title>Wake-Skills — 个人 Mavis skill 仓库</title>
-  <desc>Wake-Skills 项目 README 顶部 banner，深色背景，项目名和副标题居中</desc>
+  <title>Wake-Agent-Kit — 个人 AI Agent 资产仓库</title>
+  <desc>Wake-Agent-Kit 项目 README 顶部 banner，深色背景，项目名和副标题居中</desc>
   ...
 </svg>
 ```

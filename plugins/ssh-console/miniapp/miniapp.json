@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "artifacts": {
+    "client": [
+      "./miniapp/client"
+    ],
+    "node": [
+      "./miniapp/node"
+    ]
+  },
+  "runtime": {
+    "kind": "process",
+    "entry": "./miniapp/node/server.mjs",
+    "lifecycle": "on-demand"
+  },
+  "surface": {
+    "path": "/console",
+    "window": {
+      "width": 1180,
+      "height": 780,
+      "minWidth": 680,
+      "minHeight": 480,
+      "resizable": true
+    }
+  },
+  "mcpEndpoints": [
+    {
+      "server": "ssh-console",
+      "path": "/mcp/ssh-console"
+    }
+  ],
+  "agentAccess": [
+    "session.run"
+  ],
+  "agentConcurrency": 2
+}

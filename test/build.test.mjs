@@ -60,7 +60,7 @@ test('parseGitHubUrl: 保留仓库名中的点并剥离 .git', () => {
     user: 'fork-user', repo: 'wake.skills',
   });
   assert.deepEqual(parseGitHubUrl('https://notgithub.com/fork-user/wake.skills'), {
-    user: 'uwakeme', repo: 'wake-skills',
+    user: 'uwakeme', repo: 'wake-agent-kit',
   });
 });
 

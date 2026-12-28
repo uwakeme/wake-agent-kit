@@ -1,12 +1,12 @@
-# Wake-Skills
+# Wake-Agent-Kit
 
 <p align="center">
-  <img src="./assets/banner.svg" alt="Wake-Skills — 个人 skill 仓库，一套 skill 适配 Mavis 与 ZCode" width="100%">
+  <img src="./assets/banner.svg" alt="Wake-Agent-Kit — 个人 AI Agent 资产仓库：skill、plugin 与 MCP" width="100%">
 </p>
 
-个人 skill 仓库，一套 skill 同时适配两种格式：**Mavis skill**（每个 skill 一个目录，遵循 `mavis skill install <git-url>` 的标准约定）和 **ZCode 插件**（每个 skill 都带 `.claude-plugin/plugin.json` 清单，整个仓库可作为一个 ZCode 插件市场添加）。
+个人 AI Agent 资产仓库：**skill**、**plugin** 与 **MCP** 配置都收在这里。skill 一套文件同时适配两种格式：**Mavis skill**（每个 skill 一个目录，遵循 `mavis skill install <git-url>` 的标准约定）和 **ZCode 插件**（每个 skill 都带 `.claude-plugin/plugin.json` 清单，整个仓库可作为一个 ZCode 插件市场添加）；插件放在 `plugins/` 下。
 
-[在线主页](https://www.uwakeme.top/wake-skills/) <!-- homepage-craft:homepage -->
+[在线主页](https://www.uwakeme.top/wake-agent-kit/) <!-- homepage-craft:homepage -->
 
 > **Mavis** 是 MiniMax 出品的 self-hosted multi-agent runtime。skill 是给 agent 加能力的最小单元——一个 `SKILL.md` 加几份 `references/*.md` 就够了。
 
@@ -52,6 +52,16 @@ web-app / tutorial 类项目还会自动驱动浏览器拍下界面的真实截�
 
 触发词：`生成审查简报`、`总结本次修改`、`交接给另一个 agent 审查`、`审查交接`、`改完了整理给审查`、`交给另一个 AI 复查`、`写一份 review brief`、`review brief`、`这个改动帮我出一份复查清单`。
 
+## 当前插件
+
+### [ssh-console](./plugins/ssh-console) `v1.0.0`
+
+MiniMax 插件（Mini App + MCP 服务器）：让 AI Agent 通过 SSH 操作远程服务器，实时查看命令输出，高危命令走人工确认。插件清单在 `plugins/ssh-console/.minimax-plugin/plugin.json`，MCP 配置在 `servers.mcp.json`。
+
+### [workspace-pet](./plugins/workspace-pet) `v1.0.0`
+
+DSH 桌面宠物插件：一只置顶的 OS 级桌面宠物，实时反映各工作区与会话的工作状态（空闲 / 忙碌 / 等待 / 出错）。宿主侧入口是 `index.js`，宠物进程是 PowerShell 5.1 + WPF 的 `pet.ps1`，两者通过 `%TEMP%\dsh-workspace-pet\` 文件桥通信。
+
 ## 安装
 
 ### 作为 ZCode 插件市场
@@ -59,7 +69,7 @@ web-app / tutorial 类项目还会自动驱动浏览器拍下界面的真实截�
 本仓库同时是一个 ZCode 插件市场（marketplace manifest 在 `.claude-plugin/marketplace.json`），在 ZCode 里添加插件市场时填入仓库地址即可：
 
 ```
-https://github.com/uwakeme/wake-skills.git
+https://github.com/uwakeme/wake-agent-kit.git
 ```
 
 添加后上述每个 skill 都可以按插件独立安装（清单在各目录下的 `.claude-plugin/plugin.json`）。
@@ -70,16 +80,16 @@ https://github.com/uwakeme/wake-skills.git
 
 ```powershell
 # 整个仓库
-mavis skill install https://github.com/uwakeme/wake-skills
+mavis skill install https://github.com/uwakeme/wake-agent-kit
 
 # 只装 readme-craft
-mavis skill install https://github.com/uwakeme/wake-skills/tree/main/readme-craft
+mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/readme-craft
 ```
 
 指定 agent：
 
 ```powershell
-mavis skill install https://github.com/uwakeme/wake-skills -a <agent-name>
+mavis skill install https://github.com/uwakeme/wake-agent-kit -a <agent-name>
 ```
 
 安装后**下一个 session** 即可使用，daemon 不需要重启。
@@ -95,6 +105,8 @@ mavis skill install https://github.com/uwakeme/wake-skills -a <agent-name>
 ├── SKILL.md           # 必备，frontmatter 含 name / description
 └── references/        # 可选，详细参考（按需回查，不进主 context）
 ```
+
+插件放在 `plugins/<plugin-name>/`：`ssh-console` 自带 `.minimax-plugin/plugin.json` 与 `servers.mcp.json`，`workspace-pet` 是 DSH 插件。
 
 开发一个新 skill 时：
 

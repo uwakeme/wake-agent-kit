@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### Added
+
+- 合并两个 AI agent 插件到 `plugins/`：`ssh-console`（MiniMax 插件：Mini App + MCP 服务器，高危命令走人工审批）与 `workspace-pet`（DSH 桌面宠物插件）；不入库 `node_modules/`、运行日志与本地调试截图
+
+### Changed
+
+- 仓库更名为 `Wake-Agent-Kit`（`uwakeme/wake-skills` → `uwakeme/wake-agent-kit`）：同步更新 README、banner、主页（含 OG 分享图）、marketplace 名称、package 名，以及脚本、测试与 CHANGELOG 里的仓库地址；主页搬新址 `https://www.uwakeme.top/wake-agent-kit/`
+
 ## [0.4.0] - 2026-12-24
 
 ### Changed
@@ -122,29 +130,29 @@
 
 - 按安全评估结果修复 readme-craft 与 article-valuator 两个技能的安全漏洞、逻辑矛盾与文档渲染损坏问题（[0e971a4]）
 
-[Unreleased]: https://github.com/uwakeme/wake-skills/compare/v0.4.0...HEAD
-[0.4.0]: https://github.com/uwakeme/wake-skills/releases/tag/v0.4.0
-[0.3.0]: https://github.com/uwakeme/wake-skills/releases/tag/v0.3.0
-[0.2.0]: https://github.com/uwakeme/wake-skills/releases/tag/v0.2.0
-[a250c5b]: https://github.com/uwakeme/wake-skills/commit/a250c5b
-[76a5c50]: https://github.com/uwakeme/wake-skills/commit/76a5c50
-[aa4ec87]: https://github.com/uwakeme/wake-skills/commit/aa4ec87
-[2033e0d]: https://github.com/uwakeme/wake-skills/commit/2033e0d
-[e0744da]: https://github.com/uwakeme/wake-skills/commit/e0744da
-[677d628]: https://github.com/uwakeme/wake-skills/commit/677d628
-[0e971a4]: https://github.com/uwakeme/wake-skills/commit/0e971a4
-[15a072a]: https://github.com/uwakeme/wake-skills/commit/15a072a
-[0b993ce]: https://github.com/uwakeme/wake-skills/commit/0b993ce
-[b788a93]: https://github.com/uwakeme/wake-skills/commit/b788a93
-[5212ddd]: https://github.com/uwakeme/wake-skills/commit/5212ddd
-[bb111e6]: https://github.com/uwakeme/wake-skills/commit/bb111e6
-[7c9b33e]: https://github.com/uwakeme/wake-skills/commit/7c9b33e
-[770efec]: https://github.com/uwakeme/wake-skills/commit/770efec
-[086c678]: https://github.com/uwakeme/wake-skills/commit/086c678
-[5a6ea49]: https://github.com/uwakeme/wake-skills/commit/5a6ea49
-[7c9d676]: https://github.com/uwakeme/wake-skills/commit/7c9d676
-[78dfcf8]: https://github.com/uwakeme/wake-skills/commit/78dfcf8
-[5b16411]: https://github.com/uwakeme/wake-skills/commit/5b16411
-[49ea9ed]: https://github.com/uwakeme/wake-skills/commit/49ea9ed
-[1ff6a5c]: https://github.com/uwakeme/wake-skills/commit/1ff6a5c
-[5432c34]: https://github.com/uwakeme/wake-skills/commit/5432c34
+[Unreleased]: https://github.com/uwakeme/wake-agent-kit/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/uwakeme/wake-agent-kit/releases/tag/v0.4.0
+[0.3.0]: https://github.com/uwakeme/wake-agent-kit/releases/tag/v0.3.0
+[0.2.0]: https://github.com/uwakeme/wake-agent-kit/releases/tag/v0.2.0
+[a250c5b]: https://github.com/uwakeme/wake-agent-kit/commit/a250c5b
+[76a5c50]: https://github.com/uwakeme/wake-agent-kit/commit/76a5c50
+[aa4ec87]: https://github.com/uwakeme/wake-agent-kit/commit/aa4ec87
+[2033e0d]: https://github.com/uwakeme/wake-agent-kit/commit/2033e0d
+[e0744da]: https://github.com/uwakeme/wake-agent-kit/commit/e0744da
+[677d628]: https://github.com/uwakeme/wake-agent-kit/commit/677d628
+[0e971a4]: https://github.com/uwakeme/wake-agent-kit/commit/0e971a4
+[15a072a]: https://github.com/uwakeme/wake-agent-kit/commit/15a072a
+[0b993ce]: https://github.com/uwakeme/wake-agent-kit/commit/0b993ce
+[b788a93]: https://github.com/uwakeme/wake-agent-kit/commit/b788a93
+[5212ddd]: https://github.com/uwakeme/wake-agent-kit/commit/5212ddd
+[bb111e6]: https://github.com/uwakeme/wake-agent-kit/commit/bb111e6
+[7c9b33e]: https://github.com/uwakeme/wake-agent-kit/commit/7c9b33e
+[770efec]: https://github.com/uwakeme/wake-agent-kit/commit/770efec
+[086c678]: https://github.com/uwakeme/wake-agent-kit/commit/086c678
+[5a6ea49]: https://github.com/uwakeme/wake-agent-kit/commit/5a6ea49
+[7c9d676]: https://github.com/uwakeme/wake-agent-kit/commit/7c9d676
+[78dfcf8]: https://github.com/uwakeme/wake-agent-kit/commit/78dfcf8
+[5b16411]: https://github.com/uwakeme/wake-agent-kit/commit/5b16411
+[49ea9ed]: https://github.com/uwakeme/wake-agent-kit/commit/49ea9ed
+[1ff6a5c]: https://github.com/uwakeme/wake-agent-kit/commit/1ff6a5c
+[5432c34]: https://github.com/uwakeme/wake-agent-kit/commit/5432c34

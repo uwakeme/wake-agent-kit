@@ -86,16 +86,16 @@ test('标题不再用汉字数词复述技能数量', () => {
   assert.equal(html.match(/[一二三四五六七八九十两]\s*个\s*技能/g), null,
     '「五个技能」这类写法脚本正则认不出，只能靠改文案根除');
   assert.ok(html.includes('<h2 id="skills-h2">全部技能</h2>'));
-  assert.ok(html.includes('<span class="h1-zh">一套技能，一条命令，'), 'hero 中文主标题应不含技能数量');
-  assert.ok(html.includes('<span class="h1-en">Wake-Skills</span>'), 'hero 应有衬线英文品牌名与 banner 呼应');
+  assert.ok(html.includes('<span class="h1-zh">一套工具，一条命令，'), 'hero 中文主标题应不含技能数量');
+  assert.ok(html.includes('<span class="h1-en">Wake-Agent-Kit</span>'), 'hero 应有衬线英文品牌名与 banner 呼应');
 });
 
 test('OG 分享大图与 summary_large_image 齐全，使用线上 https 绝对地址', () => {
-  assert.ok(html.includes('<meta property="og:image" content="https://www.uwakeme.top/wake-skills/assets/og-cover.png">'));
+  assert.ok(html.includes('<meta property="og:image" content="https://www.uwakeme.top/wake-agent-kit/assets/og-cover.png">'));
   assert.ok(html.includes('<meta property="og:image:width" content="1200">'));
   assert.ok(html.includes('<meta property="og:image:height" content="630">'));
   assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'));
-  assert.ok(html.includes('<meta name="twitter:image" content="https://www.uwakeme.top/wake-skills/assets/og-cover.png">'));
+  assert.ok(html.includes('<meta name="twitter:image" content="https://www.uwakeme.top/wake-agent-kit/assets/og-cover.png">'));
 });
 
 test('首屏两处技能数量由 skills.json 注入，不写死在标记里', () => {

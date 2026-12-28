@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "name": "ssh-console",
+  "displayName": "SSH 控制台",
+  "version": "1.0.0",
+  "description": "让 AI Agent 通过 SSH 操作远程服务器，实时查看命令输出、执行状态与人工确认的高危操作。",
+  "author": "wake",
+  "icon": "icon.png",
+  "category": "Other",
+  "exampleQueries": [
+    "列出我配置的 SSH 主机",
+    "在 web-01 上执行 systemctl status nginx",
+    "看看 AI 刚才在服务器上都执行了什么"
+  ],
+  "apps": [],
+  "mcpServers": [
+    "servers.mcp.json"
+  ],
+  "skills": []
+}

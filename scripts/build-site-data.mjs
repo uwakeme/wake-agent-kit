@@ -13,7 +13,7 @@ const REPO = join(HERE, '..');
 const HOMEPAGE = join(REPO, 'docs', 'index.html');
 const SKILLS_JSON = join(REPO, 'docs', 'skills.json');
 const README = join(REPO, 'README.md');
-const FALLBACK_REPO = { user: 'uwakeme', repo: 'wake-skills', branch: 'main' };
+const FALLBACK_REPO = { user: 'uwakeme', repo: 'wake-agent-kit', branch: 'main' };
 
 function gitOutput(args, cwd = REPO) {
   try {

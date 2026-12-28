@@ -1,11 +1,11 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "wake-skills",
+  "name": "wake-agent-kit",
   "version": "0.4.0",
-  "description": "Wake's personal skill collection: documentation, design and productivity skills for ZCode.",
+  "description": "Wake's personal AI agent kit: skills, plugins and MCP tooling for Mavis and ZCode.",
   "description_i18n": {
-    "en": "Wake's personal skill collection: documentation, design and productivity skills for ZCode.",
-    "zh-CN": "Wake 的个人技能合集：文档、设计与效率类技能。"
+    "en": "Wake's personal AI agent kit: skills, plugins and MCP tooling for Mavis and ZCode.",
+    "zh-CN": "Wake 的个人 AI Agent 工具集：skill、plugin 与 MCP。"
   },
   "owner": {
     "name": "uwakeme"

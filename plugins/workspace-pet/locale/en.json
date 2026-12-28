@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Workspace Pet",
+    "description": "An OS-level desktop pet that reflects the live working status of every workspace and session: it works while agents run, sleeps when idle, and panics on errors. Click it for a per-workspace status panel."
+  }
+}

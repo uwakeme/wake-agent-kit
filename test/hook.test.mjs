@@ -24,7 +24,7 @@ function git(cwd, args) {
 
 /** 造一个带 alpha skill、完整 plugin.json 与干净生成物的临时 git 仓库。 */
 function makeCleanRepo(t) {
-  const root = mkdtempSync(join(tmpdir(), 'wake-skills-hook-'));
+  const root = mkdtempSync(join(tmpdir(), 'wake-agent-kit-hook-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const dir of ['docs', '.claude-plugin', 'alpha/.claude-plugin']) {
     mkdirSync(join(root, dir), { recursive: true });

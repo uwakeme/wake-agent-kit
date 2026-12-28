@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" text-rendering="geometricPrecision" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', Roboto, 'Helvetica Neue', Arial, sans-serif">
-  <title>Wake-Skills — 个人 skill 仓库</title>
+  <title>Wake-Agent-Kit — 个人 AI Agent 资产仓库</title>
   <desc>居中排版的 README 顶部 banner：深灰蓝底，两条缓慢左右漂移的斜向柔光带，四角直角括号轻微呼吸，文字居中静止。</desc>
   <style>
     .an-b1 { animation: c1b1 26s ease-in-out infinite; }
@@ -38,8 +38,8 @@
     <path class="an-brk d4" d="M1202 242 V280 H1164" opacity=".5"/>
   </g>
   <rect class="an-rule" x="616" y="76" width="48" height="3" rx="1.5" fill="#e9a15a" opacity=".7"/>
-  <text x="640" y="152" text-anchor="middle" font-family="'Zilla Slab', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif" font-size="70" font-weight="600" fill="#dde5f0">Wake-Skills</text>
-  <text x="640" y="198" text-anchor="middle" font-size="22" fill="#8b98ab">个人 skill 仓库，一套 skill 适配 Mavis 与 ZCode</text>
-  <text x="640" y="234" text-anchor="middle" font-size="15" fill="#9aa7b8" letter-spacing="1.4">Mavis skill · ZCode plugin · Markdown · SVG</text>
-  <text x="640" y="284" text-anchor="middle" font-size="13" fill="#9aa7b8">github.com/uwakeme/wake-skills</text>
+  <text x="640" y="152" text-anchor="middle" font-family="'Zilla Slab', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif" font-size="70" font-weight="600" fill="#dde5f0">Wake-Agent-Kit</text>
+  <text x="640" y="198" text-anchor="middle" font-size="22" fill="#8b98ab">个人 AI Agent 资产仓库，skill · plugin · MCP</text>
+  <text x="640" y="234" text-anchor="middle" font-size="15" fill="#9aa7b8" letter-spacing="1.4">Mavis skill · ZCode plugin · MiniMax plugin · MCP</text>
+  <text x="640" y="284" text-anchor="middle" font-size="13" fill="#9aa7b8">github.com/uwakeme/wake-agent-kit</text>
 </svg>
