@@ -6,7 +6,7 @@ Wake-Agent-Kit 仓库的 agent 操作约定。本文件是该仓库的**项目�
 
 **直接在 `main` 分支上修改，不要开特性分支再合并。**
 
-- 本仓库是个人 AI Agent 资产仓库（skill / plugin / MCP），单人维护，无并行开发、无 code review 流程，特性分支带来的合并成本大于收益。
+- 本仓库是个人 AI Agent skill 资产仓库，单人维护，无并行开发、无 code review 流程，特性分支带来的合并成本大于收益。
 - 改动直接在 `main` 上提交，按小步提交（一个逻辑变更一次 commit）。
 - 提交前确认工作区没有无关改动；**只 `git add` 本次涉及的文件，绝不 `git add -A` / `git add .`**。
 - 不 `git push --force`。被拒（落后远端 / 分支保护）时停下报告，由仓库所有者决定怎么处理。
@@ -106,11 +106,6 @@ Windows 环境注意：`node --test test/` 在本机 Node 上不可用，一律�
 
 `npm run check` 会比对 `docs/skills.json`、`docs/index.html`、`README.md` 三个文件（比对时排除 `generatedAt` 与 CRLF/LF 差异）。
 
-## 插件目录（plugins/）
-
-- `plugins/` 放非 skill 类资产（MiniMax / DSH 插件与 MCP 配置），不登记进 `.claude-plugin/marketplace.json`，主页数据只统计 skill。
-- 提交插件时排除 `node_modules/`、运行日志与本地调试截图。
-
 ## 仓库结构约定
 
 ```
@@ -120,9 +115,6 @@ skills/
     ├── references/        # 可选，详细参考
     └── .claude-plugin/
         └── plugin.json    # ZCode 插件清单
-plugins/
-├── ssh-console/       # MiniMax 插件：Mini App + MCP
-└── workspace-pet/     # DSH 桌面宠物插件
 .claude-plugin/marketplace.json   # 注册表：skill 列表的唯一权威
 scripts/                          # 主页与 README 的数据生成脚本
 docs/index.html                   # GitHub Pages 主页（手写骨架，数据驱动）

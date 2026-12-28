@@ -39,7 +39,7 @@
   </g>
   <rect class="an-rule" x="616" y="76" width="48" height="3" rx="1.5" fill="#e9a15a" opacity=".7"/>
   <text x="640" y="152" text-anchor="middle" font-family="'Zilla Slab', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif" font-size="70" font-weight="600" fill="#dde5f0">Wake-Agent-Kit</text>
-  <text x="640" y="198" text-anchor="middle" font-size="22" fill="#8b98ab">个人 AI Agent 资产仓库，skill · plugin · MCP</text>
-  <text x="640" y="234" text-anchor="middle" font-size="15" fill="#9aa7b8" letter-spacing="1.4">Mavis skill · ZCode plugin · MiniMax plugin · MCP</text>
+  <text x="640" y="198" text-anchor="middle" font-size="22" fill="#8b98ab">个人 AI Agent 技能仓库，一套 skill 收齐</text>
+  <text x="640" y="234" text-anchor="middle" font-size="15" fill="#9aa7b8" letter-spacing="1.4">Mavis skill · ZCode plugin · 一条命令安装</text>
   <text x="640" y="284" text-anchor="middle" font-size="13" fill="#9aa7b8">github.com/uwakeme/wake-agent-kit</text>
 </svg>

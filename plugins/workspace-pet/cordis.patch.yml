@@ -1,4 +1,0 @@
-- insert:
-    - id: workspace-pet
-      name: '@local/workspace-pet'
-      config: {}

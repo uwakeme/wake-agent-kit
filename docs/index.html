@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- auto:meta:count:begin -->
-<title>Wake-Agent-Kit — AI 代理技能、插件与 MCP 合集</title>
-<meta name="description" content="Wake 的个人 AI Agent 工具集：6 个技能覆盖 README 撰写、CHANGELOG 维护、项目主页生成、banner 设计、文章评估与审查交接，另收 ssh-console 与 workspace-pet 两个插件。同一个仓库，既是 Mavis skill 目录，也是 ZCode 插件市场，一条命令安装。">
+<title>Wake-Agent-Kit — AI 代理技能合集</title>
+<meta name="description" content="Wake 的个人 AI Agent 工具集：6 个技能覆盖 README 撰写、CHANGELOG 维护、项目主页生成、banner 设计、文章评估与审查交接。同一个仓库，既是 Mavis skill 目录，也是 ZCode 插件市场，一条命令安装。">
 <meta property="og:title" content="Wake-Agent-Kit">
-<meta property="og:description" content="Wake 的个人 AI Agent 工具集：6 个技能覆盖 README、CHANGELOG、项目主页、banner 设计、文章评估与审查交接，另收 ssh-console 与 workspace-pet 两个插件，兼容 Mavis 与 ZCode 插件市场。">
+<meta property="og:description" content="Wake 的个人 AI Agent 工具集：6 个技能覆盖 README、CHANGELOG、项目主页、banner 设计、文章评估与审查交接，兼容 Mavis 与 ZCode 插件市场。">
 <!-- auto:meta:count:end -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.uwakeme.top/wake-agent-kit/">
 <meta property="og:image" content="https://www.uwakeme.top/wake-agent-kit/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Wake-Agent-Kit — 个人 AI Agent 资产仓库，skill、plugin 与 MCP 一套收齐">
+<meta property="og:image:alt" content="Wake-Agent-Kit — 个人 AI Agent skill 仓库">
 <link rel="canonical" href="https://www.uwakeme.top/wake-agent-kit/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.uwakeme.top/wake-agent-kit/assets/og-cover.png">
@@ -344,7 +344,7 @@ footer { border-top: 1px solid var(--border); }
       <div class="hero-copy">
         <p class="eyebrow">MIT<span class="sep">·</span><span id="hero-skill-count">6 skills</span><span class="sep">·</span><span id="hero-version">v0.4.0</span><span class="sep">·</span><span class="nowrap">Mavis + ZCode</span></p>
         <h1><span class="h1-en">Wake-Agent-Kit</span><span class="h1-zh">一套工具，一条命令，<br>装进你的 <span class="accent">AI 编码代理</span></span></h1>
-        <p class="sub">Wake 的个人 AI Agent 工具集：README 撰写、CHANGELOG 维护、项目主页生成、banner 设计、文章评估与审查交接，外加 ssh-console、workspace-pet 两个插件。同一个仓库，既是 Mavis skill 目录，也是 ZCode 插件市场。</p>
+        <p class="sub">Wake 的个人 AI Agent 工具集：README 撰写、CHANGELOG 维护、项目主页生成、banner 设计、文章评估与审查交接。同一个仓库，既是 Mavis skill 目录，也是 ZCode 插件市场。</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/uwakeme/wake-agent-kit" target="_blank" rel="noopener">GitHub 仓库</a>
           <a class="btn btn-ghost" href="#skills">浏览技能</a>
@@ -354,12 +354,12 @@ footer { border-top: 1px solid var(--border); }
           <button type="button" class="copy-btn" data-copy="hero-cmd" aria-label="复制安装命令">复制</button>
         </div>
       </div>
-      <div class="fm-card" role="img" aria-label="仓库名片：name wake-agent-kit，技能与插件清单见下方，MIT 协议，支持 Mavis 与 ZCode 插件两种格式">
+      <div class="fm-card" role="img" aria-label="仓库名片：name wake-agent-kit，技能清单见下方，MIT 协议，支持 Mavis 与 ZCode 插件两种格式">
         <div class="fm-line fm-delimiter">---</div>
         <div class="fm-line"><span class="fm-key">name:</span> <span class="fm-val">wake-agent-kit</span></div>
         <div class="fm-line"><span class="fm-key">description:</span> <span class="fm-val">|</span></div>
         <div class="fm-line fm-block">Wake 的个人 AI Agent 工具集：</div>
-        <div class="fm-line fm-block">skill、plugin 与 MCP。</div>
+        <div class="fm-line fm-block">skill 合集。</div>
         <div class="fm-line"><span class="fm-key">version:</span> <span class="fm-num" id="fm-version">0.4.0</span></div>
         <div class="fm-line"><span class="fm-key">skills:</span> <span class="fm-num" id="fm-skill-count">6</span></div>
         <div class="fm-line"><span class="fm-key">license:</span> <span class="fm-val">MIT</span></div>
@@ -416,7 +416,7 @@ footer { border-top: 1px solid var(--border); }
         </div>
       </div>
       <div class="tree reveal" aria-label="仓库目录约定">
-        <p class="tree-caption">仓库约定——skill 统一放在 skills/ 下，插件放在 plugins/ 下；Mavis 与 ZCode 两种格式共用同一套文件：</p>
+        <p class="tree-caption">仓库约定——skill 统一放在 skills/ 下；Mavis 与 ZCode 两种格式共用同一套文件：</p>
 <pre>skills/
 └── &lt;skill-name&gt;/
     ├── <span class="t-name">SKILL.md</span>            <span class="t-c"># 必备，frontmatter 含 name / description</span>
