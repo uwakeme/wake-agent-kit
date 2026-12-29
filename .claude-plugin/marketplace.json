@@ -137,12 +137,12 @@
     {
       "name": "no-nonsense",
       "source": "./skills/no-nonsense",
-      "description": "Write concise docs with no filler: cut repetition and explanations of what not to do, keep important prohibitions and conditional branches, and leave JSON code blocks unlabeled in Confluence.",
+      "description": "Keep docs and code lean: cut filler and repetition, write only what to do; no wall-of-text comments, no comments restating code; comments carry only what code cannot show (why, constraints, conventions). Keep important prohibitions and conditional branches; leave JSON code blocks unlabeled in Confluence.",
       "description_i18n": {
-        "en": "Write concise docs with no filler: cut repetition and explanations of what not to do, keep important prohibitions and conditional branches, and leave JSON code blocks unlabeled in Confluence.",
-        "zh-CN": "写文档与说明时删掉重复、啰嗦的废话，只写要做什么；保留重要禁止性约束与条件下不做的分支说明；Confluence 中 JSON 代码块不配置 language 参数。"
+        "en": "Keep docs and code lean: cut filler and repetition, write only what to do; no wall-of-text comments, no comments restating code; comments carry only what code cannot show (why, constraints, conventions). Keep important prohibitions and conditional branches; leave JSON code blocks unlabeled in Confluence.",
+        "zh-CN": "写文档、说明、代码与注释时只保留必要信息，删掉重复、啰嗦的废话，只写要做什么；不写大段注释、不用注释复述代码，注释只写代码看不出的原因、约束与约定；保留重要禁止性约束与条件分支说明；Confluence 中 JSON 代码块不配置 language 参数。"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": {
         "name": "uwakeme"
       },
@@ -150,6 +150,8 @@
       "keywords": [
         "writing",
         "documentation",
+        "code",
+        "comments",
         "conciseness",
         "no-nonsense",
         "skills"
