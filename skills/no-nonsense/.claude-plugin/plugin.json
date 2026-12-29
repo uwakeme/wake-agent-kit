@@ -1,0 +1,8 @@
+{
+  "name": "no-nonsense",
+  "version": "0.1.0",
+  "description": "Write concise docs with no filler: cut repetition and explanations of what not to do, keep important prohibitions and conditional branches, and leave JSON code blocks unlabeled in Confluence.",
+  "author": { "name": "uwakeme" },
+  "license": "MIT",
+  "skills": "."
+}

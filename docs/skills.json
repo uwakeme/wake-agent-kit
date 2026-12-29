@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-28T12:50:50.019Z",
+  "generatedAt": "2026-12-29T08:36:13.614Z",
   "repo": {
     "user": "uwakeme",
-    "repo": "wake-agent-kit",
+    "repo": "wake-skills",
     "branch": "main"
   },
-  "count": 6,
+  "count": 7,
   "categories": [
     "design",
     "documentation",
@@ -38,8 +38,8 @@
         "需要事实核查某条新闻的真假"
       ],
       "references": [],
-      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/skills/article-valuator",
-      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/skills/article-valuator"
+      "url": "https://github.com/uwakeme/wake-skills/tree/main/skills/article-valuator",
+      "installCmd": "mavis skill install https://github.com/uwakeme/wake-skills/tree/main/skills/article-valuator"
     },
     {
       "name": "readme-craft",
@@ -81,8 +81,8 @@
         "section-details.md",
         "templates.md"
       ],
-      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/skills/readme-craft",
-      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/skills/readme-craft"
+      "url": "https://github.com/uwakeme/wake-skills/tree/main/skills/readme-craft",
+      "installCmd": "mavis skill install https://github.com/uwakeme/wake-skills/tree/main/skills/readme-craft"
     },
     {
       "name": "readme-banner",
@@ -118,8 +118,8 @@
         "prompt-image.md",
         "prompt-svg.md"
       ],
-      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/skills/readme-banner",
-      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/skills/readme-banner"
+      "url": "https://github.com/uwakeme/wake-skills/tree/main/skills/readme-banner",
+      "installCmd": "mavis skill install https://github.com/uwakeme/wake-skills/tree/main/skills/readme-banner"
     },
     {
       "name": "changelog-craft",
@@ -150,8 +150,8 @@
       "references": [
         "format.md"
       ],
-      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/skills/changelog-craft",
-      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/skills/changelog-craft"
+      "url": "https://github.com/uwakeme/wake-skills/tree/main/skills/changelog-craft",
+      "installCmd": "mavis skill install https://github.com/uwakeme/wake-skills/tree/main/skills/changelog-craft"
     },
     {
       "name": "review-brief",
@@ -187,8 +187,8 @@
         "brief-template.md",
         "scope-and-patch.md"
       ],
-      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/skills/review-brief",
-      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/skills/review-brief"
+      "url": "https://github.com/uwakeme/wake-skills/tree/main/skills/review-brief",
+      "installCmd": "mavis skill install https://github.com/uwakeme/wake-skills/tree/main/skills/review-brief"
     },
     {
       "name": "homepage-craft",
@@ -228,8 +228,40 @@
         "design-baseline.md",
         "page-anatomy.md"
       ],
-      "url": "https://github.com/uwakeme/wake-agent-kit/tree/main/skills/homepage-craft",
-      "installCmd": "mavis skill install https://github.com/uwakeme/wake-agent-kit/tree/main/skills/homepage-craft"
+      "url": "https://github.com/uwakeme/wake-skills/tree/main/skills/homepage-craft",
+      "installCmd": "mavis skill install https://github.com/uwakeme/wake-skills/tree/main/skills/homepage-craft"
+    },
+    {
+      "name": "no-nonsense",
+      "version": "0.1.0",
+      "category": "documentation",
+      "keywords": [
+        "writing",
+        "documentation",
+        "conciseness",
+        "no-nonsense",
+        "skills"
+      ],
+      "description": "写文档与说明时删掉重复、啰嗦的废话，只写要做什么；保留重要禁止性约束与条件下不做的分支说明；Confluence 中 JSON 代码块不配置 language 参数。",
+      "triggers": [
+        "不要废话",
+        "no-nonsense",
+        "别啰嗦",
+        "精简文档",
+        "写得简洁点",
+        "删掉重复的说明",
+        "检查文档有没有废话",
+        "文档太啰嗦"
+      ],
+      "triggerSource": "skill-md",
+      "antiTriggers": [
+        "用户要求展开详细讲解、教程式说明或保留完整背景",
+        "需求或约束不明确，需要先澄清",
+        "保留重要禁止性约束与条件分支说明"
+      ],
+      "references": [],
+      "url": "https://github.com/uwakeme/wake-skills/tree/main/skills/no-nonsense",
+      "installCmd": "mavis skill install https://github.com/uwakeme/wake-skills/tree/main/skills/no-nonsense"
     }
   ]
 }

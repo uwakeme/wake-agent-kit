@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- 新增 **no-nonsense** 技能：写文档与说明时删掉重复、啰嗦的废话，只写要做什么；保留重要禁止性约束与条件下不做的分支说明；Confluence 中 JSON 代码块不配置 language 参数
+
 ### Changed
 
 - 仓库更名为 `Wake-Agent-Kit`（`uwakeme/wake-skills` → `uwakeme/wake-agent-kit`）：同步更新 README、banner、主页（含 OG 分享图）、marketplace 名称、package 名，以及脚本、测试与 CHANGELOG 里的仓库地址；主页搬新址 `https://www.uwakeme.top/wake-agent-kit/`
