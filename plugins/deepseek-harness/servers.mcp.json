@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "deepseek-harness": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["./server.js"],
+      "env": {},
+      "description": "操作本机 DeepSeek Harness（dsh）：派发任务、查询会话、查看配置与管理插件、启停 Web UI。",
+      "timeout": 600000
+    }
+  }
+}

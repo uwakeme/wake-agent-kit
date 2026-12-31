@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "name": "deepseek-harness",
+  "displayName": "DeepSeek Harness",
+  "version": "0.2.2",
+  "description": "在本机操作 DeepSeek Harness（dsh）：后台派发一次性任务、查询与续跑会话、查看组合配置与管理插件、启停 Web UI。",
+  "author": "uwakeme",
+  "icon": "icon.png",
+  "category": "Code",
+  "exampleQueries": [
+    "用 dsh 在当前项目里跑一次代码审查，把结果给我",
+    "列出我最近的 dsh 会话，哪些可以续跑",
+    "看 dsh headless profile 的组合配置",
+    "在 3080 端口起 dsh 的 Web UI，不要自动打开浏览器"
+  ],
+  "apps": [],
+  "mcpServers": ["servers.mcp.json"],
+  "skills": ["skills/deepseek-harness/SKILL.md"]
+}

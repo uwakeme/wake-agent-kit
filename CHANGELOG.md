@@ -6,6 +6,7 @@
 
 ### Added
 
+- 新增 MiniMax Code 本地插件 **deepseek-harness**（源码在 `plugins/deepseek-harness/`，独立于 `skills/` 与 marketplace，不进入主页发布）：通过本地 MCP 服务提供 14 个 `dsh_*` 工具和一份操作 Skill，支持后台派发 dsh 任务与断点查询、会话索引与续跑预检、profile 配置导出、插件白名单管理与 Web UI 启停
 - 新增 **no-nonsense** 技能：写文档与说明时删掉重复、啰嗦的废话，只写要做什么；保留重要禁止性约束与条件下不做的分支说明；Confluence 中 JSON 代码块不配置 language 参数
 
 ### Changed
@@ -13,6 +14,10 @@
 - **no-nonsense 0.2.0**：适用范围从文档扩展到代码——不写大段注释、不用注释复述代码，注释只写代码看不出的原因、约束与约定；代码本身删重复逻辑与无用包装；原有文档规则不变，补代码类触发词
 - 仓库更名为 `Wake-Agent-Kit`（`uwakeme/wake-skills` → `uwakeme/wake-agent-kit`）：同步更新 README、banner、主页（含 OG 分享图）、marketplace 名称、package 名，以及脚本、测试与 CHANGELOG 里的仓库地址；主页搬新址 `https://www.uwakeme.top/wake-agent-kit/`
 - 目录按资产类型分层：6 个 skill 从仓库根目录移入 `skills/`；marketplace 的 `source`、构建与 lint 脚本、主页/README 的安装链接与目录约定、测试 fixture 同步改为 `skills/<name>`
+
+### Fixed
+
+- **deepseek-harness v0.2.2**：修复第二轮复查发现的问题——PowerShell 后台启动改异步并支持回退 `detached`（返回 `detached: "fallback"` 与降级提示）；`dsh_run_cancel` / `dsh_web_stop` 全流程异步（含 `tasklist`/`taskkill`）不阻塞事件循环；映像名核对失败改为 fail-closed 拒绝杀；记录里的 PID 被其他进程复用时按过期记录归档（`stale: true`）；`dsh_web_stop` 从启动记录推导子进程映像名；shell 规格的 Web 启动参数先校验元字符并返回 `INVALID_ARGUMENT`；`runDshAsync` 输出上限改为字节计数截断；超过 256 KiB 的结果不再重复携带 `structuredContent`；`findOnPath` 优先 `.exe`；其余修补包括 Web 日志去重读取、等待耗时文案、`annotations.title` 中文显示名、投影缓存警告区分、POSIX 启动日志落状态目录、测试临时目录清理与平台守卫
 
 ## [0.4.0] - 2026-12-24
 

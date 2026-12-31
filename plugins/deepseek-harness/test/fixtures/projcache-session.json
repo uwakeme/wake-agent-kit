@@ -1,0 +1,16 @@
+{
+  "version": 7,
+  "record": {
+    "identity": { "formatVersion": 4, "createdAt": 1797252032832, "cwd": "D:/WorkSpace/article", "isSeeded": false },
+    "rows": {
+      "title": { "ver": 1, "seq": 1815, "val": "DeepSeek 文章撰写" },
+      "sessionListMetadata": { "ver": 1, "seq": 1815, "val": { "blank": false, "lastPromptAt": 1797252146213 } },
+      "modelSelection": { "ver": 3, "seq": 1815, "val": { "lastUsed": { "provider": "deepseek-account", "model": "deepseek-flash" } } },
+      "permissions": { "ver": 2, "seq": 1815, "val": { "preset": "workspace-write", "sandbox": "workspace-write", "approval": "ask" } },
+      "agentPreset": { "ver": 1, "seq": 1815, "val": "standard" },
+      "sessionStats": { "ver": 1, "seq": 1815, "val": { "turns": 2, "steps": 236 } },
+      "tokenUsage": { "ver": 2, "seq": 1815, "val": { "totals": { "uncachedInputTokens": 284244, "outputTokens": 185776 } } },
+      "workingDirectory": { "ver": 3, "seq": 1815, "val": "D:/WorkSpace/article" }
+    }
+  }
+}

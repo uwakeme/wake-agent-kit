@@ -1,0 +1,13 @@
+{
+  "name": "deepseek-harness",
+  "version": "0.2.2",
+  "private": true,
+  "description": "MiniMax Code local plugin for operating DeepSeek Harness (dsh) via MCP and Skill.",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "selfcheck": "node scripts/selfcheck.mjs",
+    "validate": "node scripts/validate-package.mjs",
+    "sync": "node scripts/sync-installed.mjs"
+  }
+}
